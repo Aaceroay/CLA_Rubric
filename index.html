@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rúbrica CLA - Evaluación de Programaciones Didácticas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;600;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a365d;
+            --primary-light: #2c5282;
+            --accent: #d97706;
+            --accent-light: #fbbf24;
+            --bg-main: #fefefe;
+            --bg-secondary: #f7fafc;
+            --bg-card: #ffffff;
+            --text-primary: #1a202c;
+            --text-secondary: #4a5568;
+            --border-color: #e2e8f0;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Work Sans', sans-serif;
+            background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            border-radius: 0 0 2rem 2rem;
+            box-shadow: 0 10px 40px rgba(26, 54, 93, 0.2);
+            margin-bottom: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        h1 {
+            font-family: 'Spectral', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            font-weight: 400;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Instructions Card */
+        .instructions {
+            background: var(--bg-card);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border-left: 5px solid var(--accent);
+        }
+
+        .instructions h2 {
+            font-family: 'Spectral', serif;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+
+        .instructions p {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .scoring-guide {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .score-item {
+            background: var(--bg-secondary);
+            padding: 1rem;
+            border-radius: 0.5rem;
+            border-left: 3px solid var(--accent);
+        }
+
+        .score-item strong {
+            display: block;
+            color: var(--primary);
+            margin-bottom: 0.25rem;
+        }
+
+        /* Evaluator Info */
+        .evaluator-info {
+            background: var(--bg-card);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .evaluator-info h3 {
+            font-family: 'Spectral', serif;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--border-color);
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            font-family: 'Work Sans', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.1);
+        }
+
+        /* Dimension Cards */
+        .dimension {
+            background: var(--bg-card);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .dimension:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+        }
+
+        .dimension-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .dimension-number {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            color: white;
+            width: 3rem;
+            height: 3rem;
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .dimension-title {
+            font-family: 'Spectral', serif;
+            color: var(--primary);
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        .criteria-list {
+            background: var(--bg-secondary);
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .criteria-list h4 {
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+            font-size: 1rem;
+        }
+
+        .criteria-list ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .criteria-list li {
+            padding: 0.5rem 0 0.5rem 1.5rem;
+            position: relative;
+            color: var(--text-secondary);
+        }
+
+        .criteria-list li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .evidence {
+            background: #fff9e6;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1.5rem;
+            border-left: 3px solid var(--accent-light);
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+        }
+
+        .evidence strong {
+            color: var(--primary);
+        }
+
+        /* Rating Scale */
+        .rating-scale {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .rating-option {
+            flex: 1;
+            min-width: 120px;
+        }
+
+        .rating-option input[type="radio"] {
+            display: none;
+        }
+
+        .rating-label {
+            display: block;
+            padding: 1rem;
+            text-align: center;
+            border: 2px solid var(--border-color);
+            border-radius: 0.75rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: var(--bg-card);
+        }
+
+        .rating-label:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .rating-option input[type="radio"]:checked + .rating-label {
+            border-color: var(--accent);
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            color: white;
+            font-weight: 600;
+        }
+
+        .rating-number {
+            display: block;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .rating-description {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        .comments {
+            margin-top: 1rem;
+        }
+
+        .comments label {
+            display: block;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .comments textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 0.5rem;
+            font-family: 'Work Sans', sans-serif;
+            font-size: 1rem;
+            min-height: 80px;
+            resize: vertical;
+            transition: all 0.3s ease;
+        }
+
+        .comments textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.1);
+        }
+
+        /* Summary Section */
+        .summary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            margin: 3rem 0 2rem 0;
+            box-shadow: 0 10px 40px rgba(26, 54, 93, 0.2);
+        }
+
+        .summary h2 {
+            font-family: 'Spectral', serif;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .score-display {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 1rem;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .total-score {
+            font-size: 4rem;
+            font-weight: 700;
+            font-family: 'Spectral', serif;
+            margin-bottom: 0.5rem;
+        }
+
+        .score-label {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .interpretation {
+            background: rgba(255, 255, 255, 0.95);
+            color: var(--text-primary);
+            padding: 1.5rem;
+            border-radius: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .interpretation h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-family: 'Spectral', serif;
+        }
+
+        .dimension-scores {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .dimension-score {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1rem;
+            border-radius: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .dimension-score-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        /* Action Plan */
+        .action-plan {
+            background: var(--bg-card);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .action-plan h3 {
+            font-family: 'Spectral', serif;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        /* Buttons */
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 0.75rem;
+            font-family: 'Work Sans', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(217, 119, 6, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(217, 119, 6, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background: white;
+            }
+            
+            .button-group {
+                display: none;
+            }
+            
+            .dimension {
+                page-break-inside: avoid;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .rating-scale {
+                flex-direction: column;
+            }
+            
+            .rating-option {
+                min-width: 100%;
+            }
+            
+            .total-score {
+                font-size: 3rem;
+            }
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            background: var(--bg-secondary);
+            height: 8px;
+            border-radius: 1rem;
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, var(--accent) 0%, var(--accent-light) 100%);
+            height: 100%;
+            transition: width 0.5s ease;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Rúbrica de Evaluación CLA</h1>
+        <p class="subtitle">Perspectiva de Critical Language Awareness en Programaciones Didácticas</p>
+        <p class="subtitle">Español como L2 y Lengua de Herencia (ELH)</p>
+    </header>
+
+    <div class="container">
+        <!-- Instructions -->
+        <section class="instructions">
+            <h2>📋 Instrucciones de Uso</h2>
+            <p>Esta rúbrica permite evaluar programaciones didácticas de español (L2 y ELH) considerando la integración de los principios de Critical Language Awareness (CLA). Evalúe cada dimensión según el nivel de implementación en su programación.</p>
+            
+            <h3 style="color: var(--primary); margin-top: 1.5rem; margin-bottom: 1rem;">Sistema de Puntuación</h3>
+            <div class="scoring-guide">
+                <div class="score-item">
+                    <strong>0 - Ausente</strong>
+                    <p>No hay evidencia del objetivo</p>
+                </div>
+                <div class="score-item">
+                    <strong>1 - Inicial</strong>
+                    <p>Mención superficial sin desarrollo</p>
+                </div>
+                <div class="score-item">
+                    <strong>2 - En desarrollo</strong>
+                    <p>Presente pero limitado en alcance</p>
+                </div>
+                <div class="score-item">
+                    <strong>3 - Competente</strong>
+                    <p>Bien integrado con ejemplos concretos</p>
+                </div>
+                <div class="score-item">
+                    <strong>4 - Ejemplar</strong>
+                    <p>Plenamente integrado con actividades y evaluación alineada</p>
+                </div>
+            </div>
+
+            <h3 style="color: var(--primary); margin-top: 1.5rem; margin-bottom: 1rem;">Interpretación de Resultados</h3>
+            <div class="scoring-guide">
+                <div class="score-item">
+                    <strong>0-28 puntos</strong>
+                    <p>Perspectiva tradicional - Enfoque mayormente estructuralista</p>
+                </div>
+                <div class="score-item">
+                    <strong>29-56 puntos</strong>
+                    <p>Transición hacia CLA - Elementos emergentes de conciencia crítica</p>
+                </div>
+                <div class="score-item">
+                    <strong>57-84 puntos</strong>
+                    <p>Orientación CLA - Implementación sólida de principios críticos</p>
+                </div>
+                <div class="score-item">
+                    <strong>85-112 puntos</strong>
+                    <p>Alineación completa CLA - Programa plenamente orientado a conciencia crítica</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Evaluator Info -->
+        <section class="evaluator-info">
+            <h3>👤 Datos del Evaluador</h3>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="teacher-name">Nombre del profesor/a:</label>
+                    <input type="text" id="teacher-name" placeholder="Tu nombre">
+                </div>
+                <div class="form-group">
+                    <label for="course-level">Curso/Nivel:</label>
+                    <input type="text" id="course-level" placeholder="ej. Nivel B1">
+                </div>
+                <div class="form-group">
+                    <label for="context">Contexto:</label>
+                    <select id="context">
+                        <option value="">Seleccione...</option>
+                        <option value="L2">L2 - Segunda Lengua</option>
+                        <option value="ELH">ELH - Español Lengua de Herencia</option>
+                        <option value="Mixto">Mixto - L2 y ELH</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="eval-date">Fecha de evaluación:</label>
+                    <input type="date" id="eval-date">
+                </div>
+            </div>
+        </section>
+
+        <!-- Progress Bar -->
+        <div class="progress-bar">
+            <div class="progress-fill" id="progress" style="width: 0%"></div>
+        </div>
+
+        <!-- Dimensions -->
+        <div id="dimensions-container"></div>
+
+        <!-- Summary -->
+        <section class="summary">
+            <h2>📊 Resumen de Evaluación</h2>
+            
+            <div class="score-display">
+                <div class="total-score" id="total-score">0</div>
+                <div class="score-label">de 112 puntos posibles</div>
+            </div>
+
+            <div class="dimension-scores" id="dimension-scores"></div>
+
+            <div class="interpretation" id="interpretation">
+                <h3>Interpretación</h3>
+                <p>Complete la evaluación para ver su interpretación personalizada.</p>
+            </div>
+        </section>
+
+        <!-- Action Plan -->
+        <section class="action-plan">
+            <h3>🎯 Plan de Acción</h3>
+            
+            <div class="form-group" style="margin-bottom: 1.5rem;">
+                <label>Fortalezas identificadas (Dimensiones con puntuación 3-4):</label>
+                <textarea id="strengths" placeholder="Identifique las dimensiones donde su programación muestra mayor alineación con CLA..."></textarea>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 1.5rem;">
+                <label>Áreas de mejora prioritarias (Dimensiones con puntuación 0-2):</label>
+                <textarea id="improvements" placeholder="Identifique las dimensiones que requieren mayor desarrollo..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Acciones concretas para el próximo ciclo:</label>
+                <textarea id="actions" placeholder="1. &#10;2. &#10;3. "></textarea>
+            </div>
+        </section>
+
+        <!-- Buttons -->
+        <div class="button-group">
+            <button class="btn-primary" onclick="calculateTotal()">📊 Calcular Puntuación Total</button>
+            <button class="btn-secondary" onclick="window.print()">🖨️ Imprimir / Guardar PDF</button>
+            <button class="btn-secondary" onclick="resetForm()">🔄 Reiniciar Evaluación</button>
+            <button class="btn-secondary" onclick="saveToLocalStorage()">💾 Guardar Progreso</button>
+            <button class="btn-secondary" onclick="loadFromLocalStorage()">📂 Cargar Guardado</button>
+        </div>
+    </div>
+
+    <footer>
+        <p><strong>Referencias:</strong> Beaudrie, S., Ducar, C., & Potowski, K. (2014). <em>Heritage language teaching: Research and practice.</em> | 
+        Beaudrie, S., & Vergara-Wilson, D. (2022). Reimagining the goals of HL pedagogy. In S. Loza & S. Beaudrie (Eds.), 
+        <em>Heritage language teaching and research: Perspectives from critical language awareness</em>. Routledge.</p>
+    </footer>
+
+    <script>
+        // Data structure for dimensions
+        const dimensions = [
+            {
+                number: 1,
+                title: "Desarrollo de Conciencia Lingüística Crítica (CLA)",
+                criteria: [
+                    "Variación lingüística como fenómeno natural",
+                    "Reconocimiento del valor intrínseco de todas las variedades",
+                    "Conciencia de estructuras de poder en el uso lingüístico",
+                    "Cuestionamiento de ideologías lingüísticas dominantes",
+                    "Agencia en la selección y defensa de opciones lingüísticas"
+                ],
+                evidence: "Actividades de reflexión metalingüística, análisis de discursos de poder, proyectos sobre ideologías lingüísticas"
+            },
+            {
+                number: 2,
+                title: "Mantenimiento de la Lengua de Herencia",
+                criteria: [
+                    "Incremento del uso de la LH en contextos diversos",
+                    "Desarrollo de confianza lingüística",
+                    "Fortalecimiento de fluidez comunicativa con familia/comunidad",
+                    "Conocimiento de beneficios del mantenimiento lingüístico",
+                    "Formación como agentes de mantenimiento comunitario"
+                ],
+                evidence: "Proyectos familiares/comunitarios, portfolios de uso lingüístico, entrevistas intergeneracionales"
+            },
+            {
+                number: 3,
+                title: "Desarrollo de Variedades de Prestigio",
+                criteria: [
+                    "Desarrollo de fluidez en usos estándares",
+                    "Comprensión del contexto sociopolítico de variedades/registros",
+                    "Capacidad de selección consciente de variedades según contexto",
+                    "Defensa fundamentada de opciones lingüísticas",
+                    "Uso flexible entre variedades según propósito comunicativo"
+                ],
+                evidence: "Análisis de registros, portfolios multimodales, debates sobre política lingüística"
+            },
+            {
+                number: 4,
+                title: "Expansión del Repertorio Bilingüe",
+                criteria: [
+                    "Ampliación del repertorio como sistema adaptable",
+                    "Práctica de translanguaging en diversos contextos",
+                    "Uso estratégico del repertorio completo",
+                    "Aplicación del repertorio al servicio comunitario",
+                    "Reconocimiento de la complejidad del bilingüismo"
+                ],
+                evidence: "Proyectos translanguaging, análisis de prácticas comunicativas bilingües, portfolios multilingües"
+            },
+            {
+                number: 5,
+                title: "Transferencia de Habilidades de Literacidad",
+                criteria: [
+                    "Estrategias de lectura profunda en diversos géneros",
+                    "Estrategias de escritura efectiva en diversos géneros",
+                    "Comprensión de convenciones textuales culturalmente situadas",
+                    "Transferencia entre L1 y L2/LH",
+                    "Desarrollo metacognitivo de literacidad"
+                ],
+                evidence: "Portafolios de lectura/escritura, proyectos de géneros diversos, reflexiones metalingüísticas"
+            },
+            {
+                number: 6,
+                title: "Desarrollo de Habilidades Académicas",
+                criteria: [
+                    "Fortalecimiento de estrategias académicas generales",
+                    "Desarrollo de autoconcepto académico positivo",
+                    "Habilidades de pensamiento crítico",
+                    "Autonomía en el aprendizaje",
+                    "Competencias de investigación y análisis"
+                ],
+                evidence: "Proyectos de investigación, presentaciones académicas, reflexiones sobre aprendizaje"
+            },
+            {
+                number: 7,
+                title: "Desarrollo de Actitudes Positivas hacia LH, Dialectos y Culturas",
+                criteria: [
+                    "Reflexión sobre actitudes lingüísticas propias",
+                    "Identificación de fuentes de actitudes lingüísticas",
+                    "Análisis de investigación sociolingüística macro-nivel",
+                    "Investigación de actitudes comunitarias (micro-nivel)",
+                    "Transformación de actitudes mediante conciencia crítica"
+                ],
+                evidence: "Autobiografías lingüísticas, investigaciones etnográficas, proyectos de actitudes lingüísticas"
+            },
+            {
+                number: 8,
+                title: "Adquisición/Desarrollo de Conciencia Cultural",
+                criteria: [
+                    "Análisis de posicionalidad sociolingüística comunitaria",
+                    "Validación y expresión de diversidad cultural",
+                    "Reconocimiento de culturas heritage estadounidenses",
+                    "Conexión entre cultura e identidad del aprendiente LH",
+                    "Comprensión crítica de representaciones culturales"
+                ],
+                evidence: "Proyectos identitarios, análisis de medios, investigaciones sobre comunidades heritage"
+            }
+        ];
+
+        // Render dimensions
+        function renderDimensions() {
+            const container = document.getElementById('dimensions-container');
+            
+            dimensions.forEach(dim => {
+                const section = document.createElement('section');
+                section.className = 'dimension';
+                section.innerHTML = `
+                    <div class="dimension-header">
+                        <div class="dimension-number">${dim.number}</div>
+                        <h3 class="dimension-title">${dim.title}</h3>
+                    </div>
+                    
+                    <div class="criteria-list">
+                        <h4>Criterios de evaluación:</h4>
+                        <ul>
+                            ${dim.criteria.map(c => `<li>${c}</li>`).join('')}
+                        </ul>
+                    </div>
+                    
+                    <div class="evidence">
+                        <strong>Evidencias sugeridas:</strong> ${dim.evidence}
+                    </div>
+                    
+                    <div class="rating-scale">
+                        ${[0, 1, 2, 3, 4].map(score => `
+                            <div class="rating-option">
+                                <input type="radio" id="dim${dim.number}-score${score}" name="dim${dim.number}" value="${score}">
+                                <label for="dim${dim.number}-score${score}" class="rating-label">
+                                    <span class="rating-number">${score}</span>
+                                    <span class="rating-description">${getScoreLabel(score)}</span>
+                                </label>
+                            </div>
+                        `).join('')}
+                    </div>
+                    
+                    <div class="comments">
+                        <label for="dim${dim.number}-comments">Comentarios / Justificación:</label>
+                        <textarea id="dim${dim.number}-comments" placeholder="Añada comentarios sobre esta dimensión..."></textarea>
+                    </div>
+                `;
+                
+                container.appendChild(section);
+            });
+
+            // Add event listeners to all radio buttons
+            document.querySelectorAll('input[type="radio"]').forEach(radio => {
+                radio.addEventListener('change', updateProgress);
+            });
+        }
+
+        function getScoreLabel(score) {
+            const labels = ['Ausente', 'Inicial', 'En desarrollo', 'Competente', 'Ejemplar'];
+            return labels[score];
+        }
+
+        function updateProgress() {
+            const totalQuestions = 8;
+            let answered = 0;
+            
+            for (let i = 1; i <= totalQuestions; i++) {
+                if (document.querySelector(`input[name="dim${i}"]:checked`)) {
+                    answered++;
+                }
+            }
+            
+            const percentage = (answered / totalQuestions) * 100;
+            document.getElementById('progress').style.width = percentage + '%';
+        }
+
+        function calculateTotal() {
+            let total = 0;
+            const scores = [];
+            
+            for (let i = 1; i <= 8; i++) {
+                const selected = document.querySelector(`input[name="dim${i}"]:checked`);
+                const score = selected ? parseInt(selected.value) : 0;
+                scores.push({ dimension: i, score: score });
+                total += score;
+            }
+            
+            // Update total score
+            document.getElementById('total-score').textContent = total;
+            
+            // Update dimension scores
+            const scoresContainer = document.getElementById('dimension-scores');
+            scoresContainer.innerHTML = scores.map(s => `
+                <div class="dimension-score">
+                    <span>Dimensión ${s.dimension}</span>
+                    <span class="dimension-score-value">${s.score}/4</span>
+                </div>
+            `).join('');
+            
+            // Update interpretation
+            updateInterpretation(total, scores);
+            
+            // Scroll to summary
+            document.querySelector('.summary').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function updateInterpretation(total, scores) {
+            const interpretationDiv = document.getElementById('interpretation');
+            let interpretation = '';
+            let recommendation = '';
+            
+            if (total >= 0 && total <= 28) {
+                interpretation = '<h3 style="color: #ef4444;">Perspectiva Tradicional (0-28 puntos)</h3>';
+                recommendation = 'Su programación mantiene un enfoque mayormente tradicional/estructuralista. Considere integrar actividades de reflexión metalingüística y análisis de poder. Empiece por incorporar discusiones sobre variación lingüística y el valor de diferentes variedades del español.';
+            } else if (total >= 29 && total <= 56) {
+                interpretation = '<h3 style="color: #f59e0b;">Transición hacia CLA (29-56 puntos)</h3>';
+                recommendation = 'Su programación muestra elementos emergentes de CLA. Fortalezca la conexión entre objetivos críticos y actividades concretas de aula. Desarrolle más proyectos que permitan a los estudiantes investigar y cuestionar ideologías lingüísticas.';
+            } else if (total >= 57 && total <= 84) {
+                interpretation = '<h3 style="color: #10b981;">Orientación CLA (57-84 puntos)</h3>';
+                recommendation = 'Su programación demuestra una sólida orientación CLA. Profundice en la evaluación auténtica y proyectos transformadores. Considere crear espacios para que los estudiantes actúen como agentes de cambio lingüístico en sus comunidades.';
+            } else if (total >= 85 && total <= 112) {
+                interpretation = '<h3 style="color: #059669;">Alineación Completa CLA (85-112 puntos)</h3>';
+                recommendation = '¡Excelente! Su programación está plenamente alineada con los principios de CLA. Comparta sus prácticas con colegas y continúe refinando la implementación. Considere documentar sus estrategias exitosas para contribuir al campo.';
+            }
+            
+            // Find strengths and areas for improvement
+            const strengths = scores.filter(s => s.score >= 3).map(s => `Dimensión ${s.dimension}`);
+            const improvements = scores.filter(s => s.score <= 2).map(s => `Dimensión ${s.dimension}`);
+            
+            interpretationDiv.innerHTML = `
+                ${interpretation}
+                <p><strong>Recomendación:</strong> ${recommendation}</p>
+                ${strengths.length > 0 ? `<p><strong>Fortalezas:</strong> ${strengths.join(', ')}</p>` : ''}
+                ${improvements.length > 0 ? `<p><strong>Áreas de mejora:</strong> ${improvements.join(', ')}</p>` : ''}
+            `;
+        }
+
+        function resetForm() {
+            if (confirm('¿Está seguro de que desea reiniciar toda la evaluación?')) {
+                document.querySelectorAll('input[type="radio"]').forEach(radio => radio.checked = false);
+                document.querySelectorAll('input[type="text"], input[type="date"], textarea, select').forEach(input => input.value = '');
+                document.getElementById('total-score').textContent = '0';
+                document.getElementById('dimension-scores').innerHTML = '';
+                document.getElementById('interpretation').innerHTML = '<h3>Interpretación</h3><p>Complete la evaluación para ver su interpretación personalizada.</p>';
+                document.getElementById('progress').style.width = '0%';
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function saveToLocalStorage() {
+            const data = {
+                teacherName: document.getElementById('teacher-name').value,
+                courseLevel: document.getElementById('course-level').value,
+                context: document.getElementById('context').value,
+                evalDate: document.getElementById('eval-date').value,
+                strengths: document.getElementById('strengths').value,
+                improvements: document.getElementById('improvements').value,
+                actions: document.getElementById('actions').value,
+                dimensions: {}
+            };
+            
+            for (let i = 1; i <= 8; i++) {
+                const selected = document.querySelector(`input[name="dim${i}"]:checked`);
+                data.dimensions[i] = {
+                    score: selected ? selected.value : null,
+                    comments: document.getElementById(`dim${i}-comments`).value
+                };
+            }
+            
+            localStorage.setItem('rubricaCLA', JSON.stringify(data));
+            alert('✓ Evaluación guardada exitosamente');
+        }
+
+        function loadFromLocalStorage() {
+            const saved = localStorage.getItem('rubricaCLA');
+            if (!saved) {
+                alert('No hay evaluación guardada');
+                return;
+            }
+            
+            const data = JSON.parse(saved);
+            
+            document.getElementById('teacher-name').value = data.teacherName || '';
+            document.getElementById('course-level').value = data.courseLevel || '';
+            document.getElementById('context').value = data.context || '';
+            document.getElementById('eval-date').value = data.evalDate || '';
+            document.getElementById('strengths').value = data.strengths || '';
+            document.getElementById('improvements').value = data.improvements || '';
+            document.getElementById('actions').value = data.actions || '';
+            
+            for (let i = 1; i <= 8; i++) {
+                if (data.dimensions[i] && data.dimensions[i].score) {
+                    const radio = document.querySelector(`input[name="dim${i}"][value="${data.dimensions[i].score}"]`);
+                    if (radio) radio.checked = true;
+                }
+                if (data.dimensions[i] && data.dimensions[i].comments) {
+                    document.getElementById(`dim${i}-comments`).value = data.dimensions[i].comments;
+                }
+            }
+            
+            updateProgress();
+            alert('✓ Evaluación cargada exitosamente');
+        }
+
+        // Initialize
+        renderDimensions();
+
+        // Auto-save every 30 seconds if there's any data
+        setInterval(() => {
+            const hasData = document.querySelector('input[type="radio"]:checked') || 
+                           document.getElementById('teacher-name').value;
+            if (hasData) {
+                saveToLocalStorage();
+            }
+        }, 30000);
+    </script>
+</body>
+</html>
